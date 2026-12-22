@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY VOICE QUEST — Die Reise zu Deiner authentischen Stimme · Silke Breidbach</title>
+  <meta name="description" content="MY VOICE QUEST von Silke Breidbach: 33 handillustrierte Übungskarten mit QR-Code-Videos für Körper, Atem, Warm-up und Stimmtechnik." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 4-Farben-Klanglinie (Scroll-Fortschritt) -->
+  <div class="klang-progress" id="klangProgress" aria-hidden="true"></div>
+
+  <!-- ================= FLOATING GLASS HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-dot-group" aria-hidden="true">
+          <span style="background: var(--vq-blau);"></span>
+          <span style="background: var(--vq-orange);"></span>
+          <span style="background: var(--vq-lila);"></span>
+          <span style="background: var(--vq-gruen);"></span>
+        </span>
+        <span>MY VOICE QUEST</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Hauptnavigation">
+        <a class="nav-link active" href="#kartenset">Kartenset &amp; Video</a>
+        <a class="nav-link" href="#elemente">4 Stationen</a>
+        <a class="nav-link" href="#starter-guide">Starter-Guide</a>
+        <a class="nav-link" href="#orakel">Kartendeck (33)</a>
+        <a class="nav-link" href="#silke">Über Silke</a>
+        <a class="nav-link" href="#angebote">Coaching</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-control" id="themeToggle" title="Zwischen Tagmodus und Nachtmodus umschalten">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Tag</span>
+        </button>
+        <button class="pill-control" id="unlockStatusBtn" title="Zugang & Freischaltcode">
+          <span id="unlockIcon">🔒</span>
+          <span id="unlockLabel">4/33 Frei</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü öffnen">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         1. LEBENDIGER AQUARELL-HERO
+         ========================================================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal in-view">
+          <div class="eyebrow">33 Übungskarten · QR-Videos &amp; Online-Praxis</div>
+          <h1>
+            Mach dich auf die Reise zu deiner <em>authentischen</em> Stimme. Spielerisch und fantasievoll.
+          </h1>
+          <p class="hero-lead">
+            <strong>MY VOICE QUEST</strong> ist aus der Liebe zu magischen Kartensets und meiner Leidenschaft entstanden, anderen Menschen das Singen näher zu bringen – und das so spielerisch und anschaulich wie möglich.
+          </p>
+
+          <div class="hero-color-notes">
+            <a href="#elemente" class="color-note-pill"><i style="background:var(--vq-blau);"></i>Blau · Körper</a>
+            <a href="#elemente" class="color-note-pill"><i style="background:var(--vq-orange);"></i>Orange · Atem</a>
+            <a href="#elemente" class="color-note-pill"><i style="background:var(--vq-lila);"></i>Lila · Warm-up</a>
+            <a href="#elemente" class="color-note-pill"><i style="background:var(--vq-gruen);"></i>Grün · Technik</a>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#orakel" class="btn btn-primary" id="heroDrawCta">Gratis Karte ziehen</a>
+            <a href="#kartenset" class="btn btn-outline">Kartenset bestellen</a>
+          </div>
+
+          <a href="#silke" class="hero-founder-strip" title="Mehr über Silke Breidbach">
+            <img src="assets/photos/silke-klavier-laechelnd.jpg" alt="Silke Breidbach" />
+            <div>
+              <strong>Silke Breidbach</strong>
+              <span>Sängerin · Vocal Coach · Atem-Forscherin</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hero-aquarell-stage reveal in-view">
+          <img class="hero-aquarell-art" src="assets/photos/cover-my-voice-quest.jpg" alt="Titelbild MY VOICE QUEST – Kartenset mit 33 Übungen für Körper, Atem und Stimme" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. PROMO-VIDEO & DAS KARTENSET (KREATIVES BENTO)
+         ========================================================= -->
+    <section class="section" id="kartenset" style="padding-top: 2.2rem;">
+      <div class="container">
+        <div class="bento-shop reveal">
+          <div class="bento-photos">
+            <div class="bento-video-wrap">
+              <div class="bento-video-stage" id="promoVideoStage">
+                <video id="promoVideo" muted playsinline preload="auto" poster="assets/video/my-voicequest-promo-poster.jpg?v=33s4">
+                  <source src="assets/video/my-voicequest-promo.mp4?v=33s4" type="video/mp4" />
+                  Dein Browser unterstützt kein HTML5-Video.
+                </video>
+                <button type="button" class="promo-video-replay" id="promoVideoReplay" aria-hidden="true" tabindex="-1" aria-label="Video wiederholen" title="Video wiederholen">
+                  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M12.5 18.5A14.5 14.5 0 1 1 11.2 31" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+                    <path d="M6.5 11.5L11.5 21L21 16" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="promo-video-controls-tr">
+                  <button type="button" class="promo-video-mute" id="promoVideoMute" aria-pressed="false" aria-label="Ton einschalten" title="Ton einschalten">
+                    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M11 5L6 9H3v6h3l5 4V5z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M11 5L6 9H3v6h3l5 4V5z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="promo-video-expand" id="promoVideoExpand" aria-label="Video größer anzeigen" title="Größer anzeigen">
+                    <svg class="icon-expand" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg class="icon-collapse" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" class="promo-video-hotspot promo-photo-silke" id="promoPhotoSilke" aria-hidden="true" tabindex="-1" aria-label="Mehr über Silke Breidbach">
+                  <span class="promo-hotspot-pill">Über Silke →</span>
+                </button>
+                <button type="button" class="promo-video-hotspot promo-photo-cover" id="promoPhotoCover" aria-hidden="true" tabindex="-1" aria-label="Zum 33-Karten-Übungsset">
+                  <span class="promo-hotspot-pill">33er-Kartenset →</span>
+                </button>
+                <button type="button" class="promo-video-cta" id="promoVideoCta" aria-hidden="true" tabindex="-1">
+                  Jetzt 4 Übungskarten gratis testen
+                </button>
+              </div>
+            </div>
+            <img src="assets/photos/kartenset-faecher-vorn.jpg" alt="Aufgefächerte illustrierte Übungskarten" />
+            <img src="assets/photos/kartenset-ziehen-ruecken.jpg" alt="Karte ziehen aus dem VoiceQuest Deck" />
+          </div>
+
+          <div>
+            <div class="eyebrow">Physisches Deck + Online-Vollzugang</div>
+            <h2 style="font-size: clamp(1.95rem, 3.5vw, 2.85rem); margin-bottom: 0.9rem;">
+              Kann man spielend singen lernen?
+            </h2>
+            <p style="color: var(--text-muted); margin: 0;">
+              <strong>MY VOICE QUEST</strong> ist aus der Liebe zu Kartensets und Silkes Leidenschaft entstanden, Menschen das Singen so spielerisch und anschaulich wie möglich näherzubringen. Alles, was du brauchst, ist dein Handy zum Scannen der QR-Codes.
+            </p>
+            <ul class="luxury-list">
+              <li><strong>33 handillustrierte Übungskarten</strong> mit geprägter Rückseite in 4 Farben</li>
+              <li><strong>QR-Code auf jeder Rückseite</strong> führt dich sofort zum passenden Übungsvideo</li>
+              <li><strong>Alle 33 Karten &amp; Videos in der Online-Praxis</strong> per beiliegendem Freischaltcode</li>
+              <li><strong>Ideal für 11 bis 88 Jahre</strong> – allein, in der Gruppe oder als Geschenk</li>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+              <button class="btn btn-primary" id="shopBuyBtn">Kartenset jetzt kaufen</button>
+              <button class="btn btn-outline" id="shopUnlockBtn">Code einlösen / Freischalten</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DIE VERTIKALE KLANG-PARTITUR (4 STATIONEN IM STUFEN-FLUSS)
+         ========================================================= -->
+    <section class="section partitur-section" id="elemente">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Die Klang-Partitur · 4 Stationen</div>
+          <h2>Vier Farben – Dein Weg durch die Stimme</h2>
+          <p>
+            Folge der 4-Farben-Linie Schritt für Schritt von Blau bis Grün. Fahre über ein Deckblatt für die ausführliche Funktion oder klicke eine Station an, um ihre Übungen zu öffnen.
+          </p>
+        </div>
+
+        <div class="partitur-flow" id="partiturFlow">
+          <div class="partitur-spine" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. STARTER-GUIDE (FARBIGE KAPITEL-PARTITUR)
+         ========================================================= -->
+    <section class="section" id="starter-guide">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Einstieg &amp; Methode · Kostenlos</div>
+          <h2>Dein Starter-Guide für die tägliche Stimmpraxis</h2>
+          <p>
+            Bevor du deine erste Karte ziehst: Silke erklärt in kompakten Kapiteln, wie die 4 Farben zusammenwirken und warum die Reihenfolge deine Stimme besonders mühelos öffnet.
+          </p>
+        </div>
+        <div class="guide-grid reveal" id="starterGuideContainer"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INTERAKTIVES KARTENDECK (VARIANTE B: 3 TABS)
+         ========================================================= -->
+    <section class="section sanctuary-wrap" id="orakel">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Interaktives Kartendeck · 4 Karten frei</div>
+          <h2>Dein MY VOICE QUEST Kartendeck</h2>
+          <p id="appSubtitle">
+            Ziehe intuitiv eine verdeckte Karte, erkunde die 4 Stationen oder stöbere durch alle 33 Übungskarten. <strong>4 Karten inkl. Video sind komplett frei</strong> – alle 33 schaltest du mit deinem Code frei.
+          </p>
+        </div>
+
+        <div class="mode-switch-center reveal">
+          <div class="mode-switch" role="tablist">
+            <button class="mode-btn active" data-mode="tarot">Karte ziehen</button>
+            <button class="mode-btn" data-mode="stationen">4 Stationen</button>
+            <button class="mode-btn" data-mode="explorer">Alle 33 Karten</button>
+          </div>
+        </div>
+
+        <!-- MODE 1: KARTE ZIEHEN -->
+        <div class="app-panel" id="panel-tarot">
+          <div class="tarot-table reveal">
+            <div class="eyebrow">Intuitiv ziehen &amp; atmen</div>
+            <h3 style="font-size: 1.85rem; margin-bottom: 0.45rem;">Atme einmal tief ein – und tippe eine Karte an</h3>
+            <p style="color: var(--text-muted); max-width: 540px; margin: 0 auto;">
+              Wähle eine Farbe aus dem Fächer oder die mittlere Karte für eine zufällige Übung.
+            </p>
+
+            <div class="tarot-fan-interactive" id="tarotFanDeck">
+              <button class="fan-pick-btn" data-draw="blau" title="Blaue Karte (Körper) ziehen"><img src="assets/backs/back-blau.jpg" alt="Blau ziehen" /></button>
+              <button class="fan-pick-btn" data-draw="orange" title="Orangene Karte (Atem) ziehen"><img src="assets/backs/back-orange.jpg" alt="Orange ziehen" /></button>
+              <button class="fan-pick-btn" data-draw="any" title="Zufällige Karte aus dem Deck ziehen"><img src="assets/photos/cover-my-voice-quest.jpg" alt="Zufallskarte ziehen" /></button>
+              <button class="fan-pick-btn" data-draw="lila" title="Lila Karte (Warm-up) ziehen"><img src="assets/backs/back-lila.jpg" alt="Lila ziehen" /></button>
+              <button class="fan-pick-btn" data-draw="gruen" title="Grüne Karte (Stimmtechnik) ziehen"><img src="assets/backs/back-gruen.jpg" alt="Grün ziehen" /></button>
+            </div>
+
+            <button class="btn btn-primary" id="drawRandomBtn">Zufällige Karte ziehen</button>
+            <div id="drawnSpotlightMount"></div>
+          </div>
+        </div>
+
+        <!-- MODE 2: 4 STATIONEN TAB (VARIANTE B) -->
+        <div class="app-panel" id="panel-stationen" style="display: none;">
+          <div class="tarot-table" style="text-align: left;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <div class="eyebrow">Bewährte Reihenfolge · 4 Stationen</div>
+              <h3 style="font-size: 1.85rem; margin-bottom: 0.45rem;">Deine 4 Stationen – von Blau bis Grün</h3>
+              <p style="color: var(--text-muted); max-width: 620px; margin: 0 auto;">
+                Alle vier Stationen liegen mit ihrem farbigen Deckblatt oben. Fahre mit der Maus über eine Karte für die genaue Funktion oder klicke eine Farbe an.
+              </p>
+            </div>
+            <div class="elements-grid" id="stationenTabGrid"></div>
+          </div>
+        </div>
+
+        <!-- MODE 3: ALLE 33 KARTEN -->
+        <div class="app-panel" id="panel-explorer" style="display: none;">
+          <div class="filter-bar">
+            <div class="filter-pills" id="categoryFilters">
+              <button class="filter-pill active" data-cat="alle">Alle (33)</button>
+              <button class="filter-pill" data-cat="free">4 Freie Vorschau</button>
+              <button class="filter-pill" data-cat="blau">Blau · Körper (6)</button>
+              <button class="filter-pill" data-cat="orange">Orange · Atem (6)</button>
+              <button class="filter-pill" data-cat="lila">Lila · Warm-up (12)</button>
+              <button class="filter-pill" data-cat="gruen">Grün · Stimmtechnik (9)</button>
+            </div>
+            <input type="search" class="search-input" id="cardSearchInput" placeholder="Karte suchen (z. B. Diva, Karussell)…" />
+          </div>
+          <div class="cards-grid" id="appCardsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ÜBER SILKE (MAGAZIN-EDITORIAL MIT AQUARELL-AURA)
+         ========================================================= -->
+    <section class="section" id="silke">
+      <div class="container">
+        <div class="founder-spread reveal">
+          <div class="portrait-aura-wrap">
+            <div class="portrait-card">
+              <img src="assets/photos/silke-buehne-live.jpg?v=orig2" alt="Silke Breidbach live auf der Bühne mit Band" />
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">Über Silke Breidbach</div>
+            <h2 style="font-size: clamp(2rem, 3.8vw, 3.1rem); margin-bottom: 1rem;">
+              Willkommen! Ich bin Silke.
+            </h2>
+            <p style="color: var(--text-muted);">
+              Gründerin von <strong>„My Voice Quest“</strong> und… Sängerin, Vocal Coach, Atem-Forscherin, Gesangsnerd, Musikerin, Rampensau, Liedermacherin, Heilerin, Lagerfeuerfan, Freigeist, Erfinderin, Abenteurerin…
+            </p>
+            <blockquote class="quote-pull">
+              „Die Magie der Stimme – die Kraft der Musik. Den Zauber des Augenblicks. Die heilende Kraft des befreiten Atems, ganzheitliches Stimmcoaching und Lebensfreude.“
+            </blockquote>
+            <p style="color: var(--text-muted); margin-bottom: 0.4rem;">
+              <strong>Welche Musik ich gerne mag:</strong>
+            </p>
+            <div class="music-chips">
+              <span>Jazz</span><span>Chansons</span><span>Mantras</span><span>Heilgesänge</span>
+              <span>Country</span><span>Metal</span><span>Musical</span><span>Pop</span>
+              <span>Oper</span><span>Lied</span><span>Neue Musik</span><span>Alles mit Liebe</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.6rem;">
+              <button class="btn btn-primary btn-sm" id="silkeGuideBtn">Starter-Guide (15 Min.)</button>
+              <button class="btn btn-outline btn-sm" id="silkeContactBtn">Kontakt zu Silke</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. ERFAHRUNGEN & STIMMEN (SCHÜLERBEWERTUNGEN)
+         ========================================================= -->
+    <section class="section testimonials-section" id="stimmen">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Rückmeldungen aus der Praxis</div>
+          <h2>Erfahrungen &amp; Stimmen</h2>
+          <p>
+            Was Schülerinnen, Schüler und Nutzerinnen des MY VOICE QUEST Kartensets über die Arbeit mit ihrer Stimme berichten.
+          </p>
+        </div>
+
+        <div class="testimonials-grid reveal" id="testimonialsGrid">
+          <article class="testimonial-card" style="--t-bg: var(--vq-blau-soft); --t-accent: var(--vq-blau);">
+            <div class="testimonial-quote-mark" aria-hidden="true">„</div>
+            <p class="testimonial-text">
+              Ich habe richtig Lust bekommen, mich mehr mit Stimme und Singen zu beschäftigen, wo ich doch eigentlich immer denke, nicht gut singen zu können. ‚Alte Glaubenssätze‘! Mein Anliegen war eigentlich, Möglichkeiten zu finden, wie ich meine Stimme stabilisieren kann, wenn ich müde bin, aufgeregt oder Angst habe. Ich spreche beruflich relativ viel und dachte, vielleicht gibt es ja auch andere Herangehensweisen als die mir bekannten, die dann eher in Zusammenreißen und Anstrengung münden. Die Übungen zielen auf jeden Fall in die richtige Richtung. Vielen Dank, Silke!
+            </p>
+            <div class="testimonial-meta">
+              <strong>Christine</strong>
+              <span>Seminarteilnehmerin</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" style="--t-bg: var(--vq-orange-soft); --t-accent: var(--vq-orange);">
+            <div class="testimonial-quote-mark" aria-hidden="true">„</div>
+            <p class="testimonial-text">
+              (…) Vieles, was ich bereits bei anderen Coaches gehört und gelernt hatte, kam auch bei Silke zum Einsatz. Allerdings hat sie eine ganz andere Art, diese Dinge zu vermitteln, nämlich verständlich zu vermitteln. Erstmalig konnte ich erfahren, dass der Gebrauch der Stimme eine ganzheitliche Sache ist, bei der der gesamte Körper im Grunde für die Entstehung eines schönen und gesunden Tons wichtig ist. Sie hat es geschafft, mir das Gefühl für diese Ganzheitlichkeit näherzubringen. Ich verstand z. B. zunehmend, dass ich meine Atmung in den letzten Jahren für das Singen und Sprechen nicht angemessen genutzt hatte oder auch zu viel Kraft in die Stimme legte. Ich habe bei Silke die Freude an meiner Stimme wiedergefunden, ich fühle mich zunehmend befreit und flexibler. Gerade diese neu entdeckte Leichtigkeit hilft mir sehr in meinem Beruf als Lehrer: Ich kann mich stimmlich sehr gut durchsetzen, ohne dabei heiser zu werden oder mich überanstrengen zu müssen.
+            </p>
+            <div class="testimonial-meta">
+              <strong>Sascha K.</strong>
+              <span>Lehrer</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" style="--t-bg: var(--vq-lila-soft); --t-accent: var(--vq-lila);">
+            <div class="testimonial-quote-mark" aria-hidden="true">„</div>
+            <p class="testimonial-text">
+              Der Workshop mit Silke Breidbach ist eine Entdeckungsreise zu einem ganz persönlichen Teil Deiner Selbst und ein wunderbarer Baustein auf dem Weg zur Wahrnehmung eines möglicherweise noch unentdeckten Schatzes, den es allerdings zu heben gilt.
+            </p>
+            <div class="testimonial-meta">
+              <strong>Jörg</strong>
+              <span>Architekt &amp; begeisterter Sänger</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" style="--t-bg: var(--vq-gruen-soft); --t-accent: var(--vq-gruen);">
+            <div class="testimonial-quote-mark" aria-hidden="true">„</div>
+            <p class="testimonial-text">
+              Anschauliche Erklärungen, die ich bei der nächsten Chorprobe gleich mal angewendet habe, Übungen mit Humor und eine rundum sympathische Workshop-Leiterin – Workshops mit Silke machen Lust auf mehr!
+            </p>
+            <div class="testimonial-meta">
+              <strong>Alexandra</strong>
+              <span>Chorsängerin, selbständig</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" style="--t-bg: var(--vq-blau-soft); --t-accent: var(--vq-blau);">
+            <div class="testimonial-quote-mark" aria-hidden="true">„</div>
+            <p class="testimonial-text">
+              Der Kurs hat viel Spaß gemacht, an einiges Wissen erinnert und auch viel Neues gebracht. Besonders der Satz ‚bleib bei dir, was du fühlen kannst, kannst du auch singen und sagen‘ wird lange im Gedächtnis bleiben und ich werde auf jeden Fall mit meinem ‚Instrument‘ weiterüben.
+            </p>
+            <div class="testimonial-meta">
+              <strong>Ines</strong>
+              <span>Sozialpädagogin &amp; Gruppenleiterin</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" style="--t-bg: var(--vq-orange-soft); --t-accent: var(--vq-orange);">
+            <div class="testimonial-quote-mark" aria-hidden="true">„</div>
+            <p class="testimonial-text">
+              Mit Silkes Hilfe habe ich gelernt, meiner Stimme Raum zu geben, anstatt sie zu pressen oder mit Druck zu kontrollieren. Das Sprechen strengt meine Stimme jetzt weniger an, ich brauche weniger Kraft, um ihr Lautstärke und Ausdruck zu verleihen.
+            </p>
+            <div class="testimonial-meta">
+              <strong>Maja K.</strong>
+              <span>Psychologin</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="testimonials-cta reveal">
+          <a class="btn btn-outline" href="mailto:silkymusic.berlin@gmail.com?subject=Erfahrungsbericht%20MY%20VOICE%20QUEST">Eigene Erfahrung an Silke senden</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. GEMEINSAM ARBEITEN (COACHING) + YOUTUBE-KANAL
+         ========================================================= -->
+    <section class="section" id="angebote" style="padding-top: 3.2rem;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Persönliche Begleitung</div>
+          <h2>Gemeinsam arbeiten</h2>
+          <p>Neben dem Kartenset begleitet Silke dich individuell im 1:1 Stimmcoaching – live oder online.</p>
+        </div>
+
+        <article class="single-offer-card reveal">
+          <div class="editorial-offer-media">
+            <img src="assets/photos/coaching-silke.png" alt="Stimmcoaching mit Silke Breidbach" />
+          </div>
+          <div class="editorial-offer-body">
+            <div class="eyebrow" style="margin-bottom: 0.45rem;">1:1 Stimmcoaching</div>
+            <h3>Ganzheitliches Stimmcoaching</h3>
+            <p>
+              <strong>Ganzheitlich · Intensiv · Präzise · Individuell …und mit viel Humor.</strong> Für alle, die ihre Stimme befreien, festigen oder sich auf Bühnen und Prüfungen vorbereiten wollen.
+            </p>
+            <div class="tag-row">
+              <span class="tag-chip">Stimmbildung</span>
+              <span class="tag-chip">Stimmtechnik</span>
+              <span class="tag-chip">Atemtechnik</span>
+              <span class="tag-chip">Stimm-Mindset</span>
+              <span class="tag-chip">Repertoire</span>
+              <span class="tag-chip">Studienvorbereitung</span>
+            </div>
+            <div style="margin-top: auto;">
+              <button class="btn btn-primary btn-sm" id="coachingBookBtn">Kostenlose Erstberatung anfragen</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="youtube-card reveal">
+          <div class="youtube-card-media">
+            <img src="assets/photos/silke-klavier-ruecken.jpg" alt="Silke am Klavier bei Kerzenschein" />
+          </div>
+          <div class="youtube-strip">
+            <div>
+              <strong>Meine Lieder auf YouTube</strong>
+              <span>Hörproben, Lieder und Eindrücke direkt auf meinem YouTube-Kanal <code>@silkymusic74</code>.</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://youtube.com/@silkymusic74?si=CMs7nmBMMzA-mOUv" target="_blank" rel="noopener">YouTube-Kanal öffnen →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DAUMENFREUNDLICHE MOBILE-BAR ================= -->
+  <div class="mobile-quickbar" aria-label="Schnellzugriff Mobil">
+    <a href="#orakel" class="mq-primary">Karte ziehen</a>
+    <a href="#kartenset" class="mq-secondary">Kartenset</a>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand-link" style="margin-bottom: 0.45rem;">
+            <span class="brand-dot-group" aria-hidden="true">
+              <span style="background: var(--vq-blau);"></span>
+              <span style="background: var(--vq-orange);"></span>
+              <span style="background: var(--vq-lila);"></span>
+              <span style="background: var(--vq-gruen);"></span>
+            </span>
+            <span>MY VOICE QUEST</span>
+          </div>
+          <p style="margin: 0; max-width: 360px;">
+            Die Reise zu Deiner authentischen Stimme · 33 Übungskarten &amp; Online-Praxis von Silke Breidbach.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#kartenset">Kartenset</a>
+          <a href="#elemente">4 Stationen</a>
+          <a href="#starter-guide">Starter-Guide</a>
+          <a href="#orakel">Kartendeck</a>
+          <a href="#silke">Über Silke</a>
+          <a href="#stimmen">Stimmen</a>
+          <a href="https://youtube.com/@silkymusic74?si=CMs7nmBMMzA-mOUv" target="_blank" rel="noopener">YouTube</a>
+          <button data-legal="impressum">Impressum</button>
+          <button data-legal="datenschutz">Datenschutz</button>
+          <button data-legal="agb">AGB</button>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 1.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem;">
+        <span>© 2026 MY VOICE QUEST · Silke Breidbach</span>
+        <span>33 Karten (4 Frei / 29 Unlocked)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= UNIVERSAL MODAL ================= -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Schließen">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="data/cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
