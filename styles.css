@@ -108,7 +108,7 @@ button { font-family: inherit; cursor: pointer; }
   transform: translateY(22px);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.in-view { opacity: 1; transform: none; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
 
 /* ================= Floating Glass Header ================= */
 .site-header {
@@ -302,34 +302,6 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
 }
 
-.hero-stack {
-  max-width: 820px;
-  margin: 0 auto;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.hero-promo-stage {
-  width: min(460px, 100%);
-  margin: 0.5rem auto 1.9rem;
-}
-
-.hero-stack .hero-lead {
-  max-width: 640px;
-  margin: 0 auto 1.6rem;
-}
-
-.hero-stack .hero-color-notes,
-.hero-stack .hero-actions {
-  justify-content: center;
-}
-
-.hero-stack .hero-founder-strip {
-  text-align: left;
-}
-
 .hero h1 {
   font-size: clamp(2.65rem, 5.1vw, 4.35rem);
   font-weight: 500;
@@ -506,23 +478,7 @@ button { font-family: inherit; cursor: pointer; }
   gap: 0.95rem;
 }
 
-.bento-cover-wrap {
-  grid-column: span 2;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.35rem;
-}
-
-.bento-cover-art {
-  width: min(300px, 82%);
-  height: auto;
-  display: block;
-  border-radius: 22px;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-lg);
-}
-
-.bento-photos > img {
+.bento-photos img {
   width: 100%;
   border-radius: 18px;
   border: 2px solid var(--bg-surface);
@@ -532,9 +488,9 @@ button { font-family: inherit; cursor: pointer; }
   transition: transform 0.35s ease;
 }
 
-.bento-photos > img:first-of-type { transform: rotate(-1.5deg); }
-.bento-photos > img:last-of-type  { transform: rotate(1.5deg); }
-.bento-photos > img:hover { transform: rotate(0deg) scale(1.03); }
+.bento-photos img:first-of-type { transform: rotate(-1.5deg); }
+.bento-photos img:last-of-type  { transform: rotate(1.5deg); }
+.bento-photos img:hover { transform: rotate(0deg) scale(1.03); }
 
 .bento-video-wrap {
   grid-column: span 2;
@@ -563,35 +519,26 @@ button { font-family: inherit; cursor: pointer; }
   cursor: pointer;
 }
 
-.bento-video-wrap:fullscreen,
-.bento-video-wrap:-webkit-full-screen,
-.bento-video-wrap.is-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 260;
-  width: 100vw;
-  height: 100vh;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(20, 16, 34, 0.94);
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  overflow: hidden;
-}
-
-.bento-video-wrap:fullscreen::backdrop {
+.bento-video-stage:fullscreen,
+.bento-video-stage:-webkit-full-screen {
+  max-width: min(100vw, 100vh);
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+  margin: auto;
   background: #141022;
 }
 
-.bento-video-wrap:fullscreen .bento-video-stage,
-.bento-video-wrap:-webkit-full-screen .bento-video-stage,
-.bento-video-wrap.is-lightbox .bento-video-stage {
-  width: min(100vw, 100vh);
-  height: min(100vw, 100vh);
-  max-width: none;
-  margin: 0;
+.bento-video-stage.is-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: 220;
+  max-width: min(92vw, 92vh);
+  width: min(92vw, 92vh);
+  height: min(92vw, 92vh);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 0 0 100vmax rgba(20, 16, 34, 0.78), 0 24px 64px rgba(0, 0, 0, 0.45);
 }
 
 .promo-video-cta {
@@ -608,7 +555,7 @@ button { font-family: inherit; cursor: pointer; }
   color: #ffffff;
   font-family: "Segoe UI", "Plus Jakarta Sans", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(0.62rem, 2.75cqw, 1.95rem);
+  font-size: clamp(0.62rem, 2.75cqw, 0.88rem);
   line-height: 1;
   white-space: nowrap;
   display: flex;
@@ -653,8 +600,8 @@ button { font-family: inherit; cursor: pointer; }
   top: 2%;
   left: 2%;
   z-index: 5;
-  width: clamp(38px, 10cqw, 68px);
-  height: clamp(38px, 10cqw, 68px);
+  width: clamp(38px, 10cqw, 48px);
+  height: clamp(38px, 10cqw, 48px);
   padding: 4px;
   border: none;
   border-radius: 50%;
@@ -702,8 +649,8 @@ button { font-family: inherit; cursor: pointer; }
 .promo-video-mute,
 .promo-video-expand {
   position: relative;
-  width: clamp(30px, 7.6cqw, 52px);
-  height: clamp(30px, 7.6cqw, 52px);
+  width: clamp(30px, 7.6cqw, 38px);
+  height: clamp(30px, 7.6cqw, 38px);
   padding: 5px;
   border: none;
   border-radius: 50%;
@@ -803,7 +750,7 @@ button { font-family: inherit; cursor: pointer; }
   background: linear-gradient(15deg, #5372d9, #8d64d4);
   color: #ffffff;
   font-family: "Segoe UI", "Plus Jakarta Sans", system-ui, sans-serif;
-  font-size: clamp(8.5px, 2.15cqw, 22px);
+  font-size: clamp(8.5px, 2.15cqw, 11px);
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
